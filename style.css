@@ -1,0 +1,3 @@
+body { background: #f5f7fa; }
+canvas { max-width: 100%; height: auto; background: #fff; border: 1px solid #ccc; }
+#show-image { max-height: 300px; object-fit: contain; }
