@@ -11,11 +11,12 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  line-height: 1.6;
 }
 
-h1, h2, h3 {
-  letter-spacing: 1px;
+h1, h2 {
+  font-family: "Orbitron", "Trebuchet MS", sans-serif;
 }
 
 h1 {
