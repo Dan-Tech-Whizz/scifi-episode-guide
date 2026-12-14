@@ -1,4 +1,4 @@
-/* ---------- Theme colours (change these to restyle the whole site) ---------- */
+/* Theme colours (change these to restyle the whole site) */
 :root {
   --bg: #0b1020;          /* page background */
   --card: #151c33;        /* panels and list items */
@@ -7,7 +7,7 @@
   --muted: #9aa4c4;       /* secondary text */
 }
 
-/* ---------- Page ---------- */
+/* Page  */
 body {
   background: var(--bg);
   color: var(--text);
@@ -23,7 +23,7 @@ h1 {
   text-transform: uppercase;
 }
 
-/* ---------- Form ---------- */
+/* Form */
 .form-control, .form-select {
   background: var(--card);
   color: var(--text);
@@ -49,7 +49,7 @@ h1 {
   border-color: #7ddcf7;
 }
 
-/* ---------- Results and episode lists ---------- */
+/* Results and episode lists */
 .list-group-item {
   background: var(--card);
   color: var(--text);
@@ -62,7 +62,7 @@ h1 {
   color: var(--accent);
 }
 
-/* ---------- Details panel ---------- */
+/* Details panel  */
 #show-image {
   max-height: 300px;
   object-fit: contain;
@@ -81,7 +81,7 @@ a {
   color: var(--accent);
 }
 
-/* ---------- Chart ---------- */
+/* Chart */
 canvas {
   max-width: 100%;
   height: auto;
@@ -89,9 +89,62 @@ canvas {
   border-radius: 8px;
 }
 
-/* ---------- Small screens ---------- */
+/* Small screens- */
 @media (max-width: 576px) {
   h1 {
     font-size: 1.6rem;
+  }
+}
+
+
+/* Smooth colour/size changes on things the user interacts with */
+.btn, .list-group-item-action, .form-control, .form-select {
+  transition: all 0.2s ease;
+}
+
+/* Result buttons slide slightly when hovered */
+.list-group-item-action:hover {
+  transform: translateX(6px);
+  border-left: 4px solid var(--accent);
+}
+
+/* Search button lifts when hovered, presses down when clicked */
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Clear focus outline for keyboard users (helps your accessibility mark) */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Details panel fades in when a show is selected */
+#details {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Poster gets a subtle glow */
+#show-image {
+  box-shadow: 0 0 20px rgba(76, 201, 240, 0.35);
+  border-radius: 8px;
+}
+
+/* Respect users who turn animations off in their device settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }
