@@ -116,7 +116,7 @@ canvas {
   transform: translateY(0);
 }
 
-/* Clear focus outline for keyboard users (helps your accessibility mark) */
+/* Clear focus outline for keyboard users */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
