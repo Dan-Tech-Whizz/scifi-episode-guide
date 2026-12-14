@@ -1,3 +1,97 @@
-body { background: #f5f7fa; }
-canvas { max-width: 100%; height: auto; background: #fff; border: 1px solid #ccc; }
-#show-image { max-height: 300px; object-fit: contain; }
+/* ---------- Theme colours (change these to restyle the whole site) ---------- */
+:root {
+  --bg: #0b1020;          /* page background */
+  --card: #151c33;        /* panels and list items */
+  --accent: #4cc9f0;      /* highlights and buttons */
+  --text: #e8ecf8;        /* main text */
+  --muted: #9aa4c4;       /* secondary text */
+}
+
+/* ---------- Page ---------- */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+h1, h2, h3 {
+  letter-spacing: 1px;
+}
+
+h1 {
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* ---------- Form ---------- */
+.form-control, .form-select {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid #2a3560;
+}
+
+.form-control:focus, .form-select:focus {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(76, 201, 240, 0.3);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b1020;
+  font-weight: bold;
+}
+
+.btn-primary:hover {
+  background: #7ddcf7;
+  border-color: #7ddcf7;
+}
+
+/* ---------- Results and episode lists ---------- */
+.list-group-item {
+  background: var(--card);
+  color: var(--text);
+  border-color: #2a3560;
+}
+
+.list-group-item-action:hover,
+.list-group-item-action:focus {
+  background: #1f2a4d;
+  color: var(--accent);
+}
+
+/* ---------- Details panel ---------- */
+#show-image {
+  max-height: 300px;
+  object-fit: contain;
+  border: 2px solid var(--accent);
+}
+
+#runtime-total {
+  color: var(--accent);
+}
+
+#status, #chart-text, footer {
+  color: var(--muted);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ---------- Chart ---------- */
+canvas {
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 8px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 576px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+}
