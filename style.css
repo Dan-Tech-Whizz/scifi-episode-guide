@@ -149,3 +149,8 @@ a:focus-visible {
     animation: none !important;
   }
 }
+/* Make the placeholder text in the search box easy to read */
+.form-control::placeholder {
+  color: #b8c2e0;   /* light blue-grey, readable on the dark box */
+  opacity: 1;       /* some browsers fade placeholders, this stops that */
+}
